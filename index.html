@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152f">
+<title>ETERNAL SECRET | Falak Edition</title>
+<style>
+:root{--gold:#f4d58d;--cream:#fff8e9;--muted:#c9c8d8;--bg:#0b1024}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 0%,#29345f 0,#151d3c 38%,#090d1e 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 20%,#f4d58d 50%,transparent 55%),radial-gradient(2px 2px at 85% 75%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent 55%);background-size:230px 230px;opacity:.5}
+.wrap{width:min(92%,620px);margin:0 auto;padding:34px 0 48px;position:relative}
+.panel{border:1px solid rgba(244,213,141,.38);background:rgba(13,19,43,.82);border-radius:25px;padding:clamp(24px,6vw,42px);box-shadow:0 22px 70px #0008;text-align:center;backdrop-filter:blur(8px)}
+.kicker{letter-spacing:4px;font:12px Arial,sans-serif;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.08;margin:16px 0;color:var(--gold);font-weight:normal}
+h2{font-size:clamp(25px,6vw,36px);font-weight:normal;color:var(--gold);margin:12px 0}
+p{color:var(--muted);font:16px/1.75 Arial,sans-serif}
+input{width:100%;padding:16px 18px;border:1px solid #82744f;border-radius:13px;background:#0b1128;color:white;font-size:17px;text-align:center;outline:none;margin:14px 0}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f4d58d22}
+button{border:0;border-radius:30px;padding:14px 25px;background:linear-gradient(120deg,#f4d58d,#d5a94f);color:#17152a;font-weight:bold;font-size:15px;cursor:pointer;margin-top:10px;box-shadow:0 8px 24px #d5a94f33}
+button:active{transform:scale(.98)}
+.small{font:12px Arial,sans-serif;color:#aaa9bd;margin-top:18px}
+.hidden{display:none}
+.ornament{font-size:42px;margin:12px 0}
+.cake{font-size:76px;filter:drop-shadow(0 0 18px #f4d58d55);margin:12px}
+.message{border:1px solid #8f7847;border-radius:17px;padding:19px;margin:15px 0;background:#ffffff08;text-align:left}
+.message b{display:block;color:var(--gold);font:12px Arial,sans-serif;letter-spacing:2px;margin-bottom:9px}
+.message p{margin:0}
+.signature{margin-top:30px;color:var(--gold);font-size:21px;line-height:1.7}
+hr{border:0;border-top:1px solid #88744d66;margin:24px 0}
+#toast{color:#ffcfbf;font:13px Arial,sans-serif;min-height:20px}
+footer{text-align:center;color:#8f91a8;font:11px Arial,sans-serif;letter-spacing:2px;margin-top:20px}
+.spark{position:fixed;pointer-events:none;animation:fall 4s linear forwards;top:-20px}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="panel" id="gate">
+    <div class="kicker">A classified birthday surprise</div>
+    <div class="ornament">✦ ✧ ✦</div>
+    <h1>ETERNAL<br>SECRET</h1>
+    <h2 style="font-size:22px">FALAK EDITION</h2>
+    <p>A little surprise has been kept safe here.<br>Only the right secret answer can unlock it.</p>
+    <hr>
+    <div class="kicker">Identity verification</div>
+    <p style="margin-bottom:4px">Enter the secret answer to continue</p>
+    <input id="answer" type="password" placeholder="Enter secret answer" autocomplete="off">
+    <div id="toast"></div>
+    <button onclick="unlock()">UNLOCK SURPRISE ✨</button>
+    <div class="small">CONFIDENTIAL FILE • ACCESS RESTRICTED</div>
+  </main>
+
+  <main class="panel hidden" id="surprise">
+    <div class="kicker">Access granted • Secret file opened</div>
+    <div class="cake">🎂</div>
+    <div class="kicker">A special day for someone special</div>
+    <h1>HAPPY<br>BIRTHDAY</h1>
+    <h2>FALAK</h2>
+    <p>May your new year of life be filled with peace, strength, laughter and beautiful beginnings.</p>
+    <hr>
+    <div class="message"><b>SECRET MESSAGE 01</b><p>A brother's happiness is seeing his sister smile, grow and achieve the dreams she works for.</p></div>
+    <div class="message"><b>SECRET MESSAGE 02</b><p>Never think you are alone in facing life's challenges. Keep faith in Allah and believe in your own strength.</p></div>
+    <div class="message"><b>SECRET MESSAGE 03</b><p>I may not say it every day, but I genuinely wish the very best for you. Your happiness and success will always matter.</p></div>
+    <div class="message"><b>SECRET MESSAGE 04</b><p>May Allah protect you, guide every step you take, make your path easy and bless you with success, peace and good people.</p></div>
+    <div class="message"><b>ONE LAST THING</b><p>Falak, keep smiling and never underestimate yourself. Respect your worth, follow your dreams and always remember that you deserve a life full of goodness. This little page is just a reminder of a brother's duas and best wishes for you.</p></div>
+    <div class="signature">With duas & best wishes,<br><strong>FROM YOUR BROTHER</strong><br>ABUZAR ❤️</div>
+    <hr>
+    <p style="font-size:14px">May Allah make this year one of your happiest. Ameen.</p>
+    <button onclick="celebrate()">CELEBRATE AGAIN ✨</button>
+  </main>
+  <footer>ETERNAL SECRET • FALAK EDITION</footer>
+</div>
+<script>
+function unlock(){
+ const val=document.getElementById('answer').value.trim().toLowerCase();
+ const toast=document.getElementById('toast');
+ if(val==='falak'){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('surprise').classList.remove('hidden');
+  celebrate();
+ }else{
+  toast.textContent='Access denied. Please check the secret answer and try again.';
+  document.getElementById('answer').value='';
+ }
+}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function celebrate(){
+ const symbols=['✦','✨','★','✧','❀'];
+ for(let i=0;i<32;i++){
+  const s=document.createElement('span');s.className='spark';
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(2.5+Math.random()*2)+'s';
+  s.style.fontSize=(12+Math.random()*18)+'px';
+  s.style.color=i%2?'#f4d58d':'#fff2c9';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5000);
+ }
+}
+</script>
+</body>
+</html>
